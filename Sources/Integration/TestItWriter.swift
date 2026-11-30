@@ -91,8 +91,9 @@ final class TestItWriter {
     func onAfterAll() async {
         let rootTestName = "Unknown"
         await stopContainers(rootTestName: rootTestName)
+        // completed → stop keep-alive only; Work X wait + owned destroy via completeProcessing.
         syncStorageRunner?.setWorkerStatus("completed")
-        syncStorageRunner?.stop()
+        syncStorageRunner?.completeProcessing()
     }
 
     func recordFixtureFailure(for testCase: XCTestCase, issue: XCTIssue, fixtureContext: String) async {
