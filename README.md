@@ -274,6 +274,12 @@ automaticCreationTestCases=AUTOMATIC_CREATION_TEST_CASES
 
 ```
 
+#### Environment only (no properties file)
+
+`testit.properties` is optional. If the file is missing from the test bundle, the adapter boots from `TMS_*` environment variables alone (same required fields: `TMS_URL`, `TMS_PRIVATE_TOKEN`, `TMS_PROJECT_ID`, `TMS_CONFIGURATION_ID`, plus `TMS_TEST_RUN_ID` for adapterMode 0/1).
+
+Pass them via Xcode Scheme → Test → Environment Variables, or export them for the process that runs `xcodebuild` / `swift test`. File values are still overridden by env when both are present.
+
 ### Annotations
 
 Use annotations to specify information about autotest.
