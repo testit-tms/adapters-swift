@@ -454,9 +454,10 @@ class TmsApiClient: ApiClient {
                     break
                 }
             }
-            if !success, let errorToThrow = lastError {
-                 Self.logger.error("Failed to link autotest \(id) to work item \(workItemId) after \(Self.MAX_TRIES) attempts.")
-                 throw errorToThrow
+            if !success {
+                 Self.logger.error(
+                    "Skip linking autotest \(id) to work item \(workItemId) after \(Self.MAX_TRIES) attempts: \(lastError?.localizedDescription ?? "unknown error")"
+                 )
             }
         }
     }

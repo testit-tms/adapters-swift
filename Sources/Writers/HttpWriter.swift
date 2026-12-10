@@ -78,7 +78,13 @@ class HttpWriter: Writer {
             }
 
             if let currentAutoTestId = autoTestId, !workItemIds.isEmpty {
-                try updateTestLinkToWorkItems(autoTestId: currentAutoTestId, workItemIds: workItemIds)
+                do {
+                    try updateTestLinkToWorkItems(autoTestId: currentAutoTestId, workItemIds: workItemIds)
+                } catch {
+                    Self.logger.error(
+                        "Skip linking work items for autotest \(testResultCommon.externalId): \(error.localizedDescription). Continuing with test result send."
+                    )
+                }
             }
             
             guard let configId = UUID(uuidString: configuration.configurationId) else {
