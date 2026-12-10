@@ -76,7 +76,6 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: testit-tms/api-validator-dotnet
-          ref: feat/TMS-38946
           token: ${{ env.GITHUB_PAT }}
           path: api-validator-dotnet
 
@@ -84,7 +83,6 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: testit-tms/swift-examples
-          ref: feat/TMS-38946
           path: swift-examples
       - name: Verify adapters-swift revision
         working-directory: adapters-swift
