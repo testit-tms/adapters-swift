@@ -94,10 +94,35 @@ enum AppProperties {
         configuration = loadPropertiesFromString(content: propertiesString) 
     }
 
+    /// Bootstrap without `testit.properties` — config comes from `TMS_*` env (and optional CLI later).
+    public static func initializeEmptyIfNeeded() {
+        guard configuration == nil else { return }
+        print("[TestItAdapter] AppProperties: no properties file; using TMS_* environment variables only.")
+        logger.info("No testit.properties loaded; configuration will come from TMS_* environment variables.")
+        configuration = [:]
+    }
+
+    /// Test-only: clear cached config so the next initialize/load starts fresh.
+    static func resetForTests() {
+        configuration = nil
+    }
+
+    /// True when at least one mapped TMS_* variable is set (non-empty, not "null").
+    static func hasEnvironmentOverrides() -> Bool {
+        let env = ProcessInfo.processInfo.environment
+        guard let map = envVarsNames["env"] else { return false }
+        return map.values.contains { key in
+            guard let value = env[key], !value.isEmpty, value.lowercased() != "null" else {
+                return false
+            }
+            return true
+        }
+    }
+
     // MARK: - Loading Logic
     static func loadProperties() -> [String: String] {
-        
-        var properties: [String: String] = configuration!
+        initializeEmptyIfNeeded()
+        var properties: [String: String] = configuration ?? [:]
   
   
         let initialToken = properties[PRIVATE_TOKEN]

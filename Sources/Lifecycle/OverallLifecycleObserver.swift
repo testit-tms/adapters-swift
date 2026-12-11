@@ -477,22 +477,30 @@ class OverallLifecycleObserver: NSObject, XCTestObservation {
                 }
             }
             
-            guard let finalPropertiesURL = propertiesURL else {
-                print("[TestItAdapter] WARNING: File \(propertiesFileName).\(propertiesExtension) not found in bundle \(bundle.bundleIdentifier ?? bundle.bundleURL.lastPathComponent)")
-                self.logger.warning("Warning: File \(propertiesFileName).\(propertiesExtension) not found in bundle \(bundle.bundleIdentifier ?? bundle.bundleURL.lastPathComponent). AppProperties will not be initialized from this bundle.")
-                return
-            }
-            
-            do {
-                let propertiesContent = try String(contentsOf: finalPropertiesURL, encoding: .utf8)
-                AppProperties.initialize(propertiesString: propertiesContent)
-                print("[TestItAdapter] AppProperties initialized successfully from: \(finalPropertiesURL.path)")
-                self.logger.info("AppProperties initialized. Content loaded from: \(finalPropertiesURL.path)")
+            if let finalPropertiesURL = propertiesURL {
+                do {
+                    let propertiesContent = try String(contentsOf: finalPropertiesURL, encoding: .utf8)
+                    AppProperties.initialize(propertiesString: propertiesContent)
+                    print("[TestItAdapter] AppProperties initialized successfully from: \(finalPropertiesURL.path)")
+                    self.logger.info("AppProperties initialized. Content loaded from: \(finalPropertiesURL.path)")
+                    appPropertiesInitialized = true
+                } catch {
+                    print("[TestItAdapter] ERROR reading properties file \(finalPropertiesURL.path): \(error). Falling back to TMS_* environment variables.")
+                    self.logger.warning("Error reading properties file \(finalPropertiesURL.path): \(error). Falling back to TMS_* environment variables.")
+                    AppProperties.initializeEmptyIfNeeded()
+                    appPropertiesInitialized = true
+                }
+            } else {
+                let bundleName = bundle.bundleIdentifier ?? bundle.bundleURL.lastPathComponent
+                if AppProperties.hasEnvironmentOverrides() {
+                    print("[TestItAdapter] File \(propertiesFileName).\(propertiesExtension) not found in bundle \(bundleName). Using TMS_* environment variables only.")
+                    self.logger.info("File \(propertiesFileName).\(propertiesExtension) not found in bundle \(bundleName). Using TMS_* environment variables only.")
+                } else {
+                    print("[TestItAdapter] WARNING: File \(propertiesFileName).\(propertiesExtension) not found in bundle \(bundleName) and no TMS_* env vars detected.")
+                    self.logger.warning("File \(propertiesFileName).\(propertiesExtension) not found in bundle \(bundleName) and no TMS_* env vars detected. Adapter will validate empty config.")
+                }
+                AppProperties.initializeEmptyIfNeeded()
                 appPropertiesInitialized = true
-            } catch {
-                print("[TestItAdapter] ERROR reading properties file \(finalPropertiesURL.path): \(error)")
-                self.logger.warning("Error reading properties file \(finalPropertiesURL.path): \(error). AppProperties will not be initialized.")
-                return
             }
         }
 
