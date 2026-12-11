@@ -81,7 +81,7 @@ jobs:
         with:
           repository: testit-tms/testit-cli
           token: ${{ env.GITHUB_PAT }}
-          ref: feat/TMS-38946   # temporary; drop after merge to main
+          ref: fix/autotests-filter-project-scope   # temporary; drop after merge/PyPI
           path: testit-cli
 
       - name: Checkout swift-examples
