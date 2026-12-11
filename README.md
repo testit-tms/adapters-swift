@@ -162,6 +162,7 @@ Test examples with custom metadata [(from swift-examples)](https://github.com/te
                 description: "TestDescription", type: LinkEntityType.related)])
             .Parameters(["version": "1.0", "env": "staging"])
             .Labels([LabelEntity(name: "TestLabel")])
+            .Layer(TestLayers.API)
             // test result's attachments
             .Attachments([filePath!])
             .build(self)
@@ -261,6 +262,12 @@ automaticCreationTestCases=AUTOMATIC_CREATION_TEST_CASES
 
 ```
 
+#### Environment only (no properties file)
+
+`testit.properties` is optional. If the file is missing from the test bundle, the adapter boots from `TMS_*` environment variables alone (same required fields: `TMS_URL`, `TMS_PRIVATE_TOKEN`, `TMS_PROJECT_ID`, `TMS_CONFIGURATION_ID`, plus `TMS_TEST_RUN_ID` for adapterMode 0/1).
+
+Pass them via Xcode Scheme → Test → Environment Variables, or export them for the process that runs `xcodebuild` / `swift test`. File values are still overridden by env when both are present.
+
 ### Annotations
 
 Use annotations to specify information about autotest.
@@ -278,6 +285,7 @@ TestItContextBuilder()
         description: "TestDescription", type: LinkEntityType.related)])
     .Parameters(["version": "1.0", "env": "staging"])
     .Labels([LabelEntity(name: "TestLabel")])
+    .Layer(TestLayers.API)
     // test result's attachments
     .Attachments([filePath!])
     .build(self)
@@ -291,6 +299,7 @@ Description of Metadata builder methods:
 - `Title` - autotest name specified in the autotest card. If not specified, the name from the displayName method is used
 - `Description` - autotest description specified in the autotest card
 - `Labels` - labels listed in the autotest card
+- `Layer` - test pyramid layer on the autotest card (source **Run** in TMS). Use `TestLayers` constants or any custom string. See [docs/autotest-layer.md](docs/autotest-layer.md)
 - `Tags` - tags listed in the autotest card
 - `Links` - links listed in the autotest card
 - `Classname` - name of the classname (TODO)
