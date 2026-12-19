@@ -38,8 +38,8 @@ open class AutoTestsAPI {
        - type: apiKey Authorization (HEADER)
        - name: PrivateToken
      - API Key:
-       - type: apiKey backoffice 
-       - name: Identity.Application
+       - type: apiKey session 
+       - name: Cookies
      - parameter autoTestCreateApiModel: (body)  (optional)
      - returns: RequestBuilder<[AutoTestApiResult]> 
      */
@@ -87,8 +87,8 @@ open class AutoTestsAPI {
        - type: apiKey Authorization (HEADER)
        - name: PrivateToken
      - API Key:
-       - type: apiKey backoffice 
-       - name: Identity.Application
+       - type: apiKey session 
+       - name: Cookies
      - parameter autoTestUpdateApiModel: (body)  (optional)
      - returns: RequestBuilder<Void> 
      */
@@ -108,134 +108,6 @@ open class AutoTestsAPI {
         let localVariableRequestBuilder: RequestBuilder<Void>.Type = AdaptersApiAPI.requestBuilderFactory.getNonDecodableBuilder()
 
         return localVariableRequestBuilder.init(method: "PUT", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true)
-    }
-
-    /**
-
-     - parameter projectId: (query) Project internal ID (optional)
-     - parameter externalId: (query) Autotest external ID (optional)
-     - parameter globalId: (query) Autotest global ID (optional)
-     - parameter namespace: (query) Namespace in which autotest is located (optional)
-     - parameter isNamespaceNull: (query) OBSOLETE: Use &#x60;includeEmptyNamespaces&#x60; instead (optional)
-     - parameter includeEmptyNamespaces: (query) If result must contain autotests without namespace (optional)
-     - parameter className: (query) Name of class in which autotest is located (optional)
-     - parameter isClassnameNull: (query) OBSOLETE: Use &#x60;includeEmptyClassNames&#x60; instead (optional)
-     - parameter includeEmptyClassNames: (query) If result must contain autotests without class (optional)
-     - parameter isDeleted: (query) OBSOLETE: Use &#x60;deleted&#x60; instead (optional)
-     - parameter deleted: (query) Is autotest deleted (optional)
-     - parameter labels: (query) Include only autotests with provided labels (optional)
-     - parameter stabilityMinimal: (query) OBSOLETE: Use &#x60;minStability&#x60; instead (optional)
-     - parameter minStability: (query) Minimum stability value of autotest (optional)
-     - parameter stabilityMaximal: (query) OBSOLETE: Use &#x60;maxStability&#x60; instead (optional)
-     - parameter maxStability: (query) Maximum stability value of autotest (optional)
-     - parameter isFlaky: (query) OBSOLETE: Use &#x60;flaky&#x60; instead (optional)
-     - parameter flaky: (query) Is autotest marked as \&quot;Flaky\&quot; (optional)
-     - parameter includeSteps: (query) If result must also include autotest steps (optional)
-     - parameter includeLabels: (query) If result must also include autotest labels (optional)
-     - parameter externalKey: (query) External key of autotest (optional)
-     - parameter skip: (query) Amount of items to be skipped (offset) (optional)
-     - parameter take: (query) Amount of items to be taken (limit) (optional)
-     - parameter orderBy: (query) SQL-like  ORDER BY statement (column1 ASC|DESC , column2 ASC|DESC) (optional)
-     - parameter searchField: (query) Property name for searching (optional)
-     - parameter searchValue: (query) Value for searching (optional)
-     - parameter apiResponseQueue: The queue on which api response is dispatched.
-     - parameter completion: completion handler to receive the data and the error objects
-     */
-    @available(*, deprecated, message: "This operation is deprecated.")
-    @discardableResult
-    open class func adaptersAutoTestsGet(projectId: UUID? = nil, externalId: String? = nil, globalId: Int64? = nil, namespace: String? = nil, isNamespaceNull: Bool? = nil, includeEmptyNamespaces: Bool? = nil, className: String? = nil, isClassnameNull: Bool? = nil, includeEmptyClassNames: Bool? = nil, isDeleted: Bool? = nil, deleted: Bool? = nil, labels: [String]? = nil, stabilityMinimal: Int? = nil, minStability: Int? = nil, stabilityMaximal: Int? = nil, maxStability: Int? = nil, isFlaky: Bool? = nil, flaky: Bool? = nil, includeSteps: Bool? = nil, includeLabels: Bool? = nil, externalKey: String? = nil, skip: Int? = nil, take: Int? = nil, orderBy: String? = nil, searchField: String? = nil, searchValue: String? = nil, apiResponseQueue: DispatchQueue = AdaptersApiAPI.apiResponseQueue, completion: @escaping ((_ data: [AutoTestModel]?, _ error: Error?) -> Void)) -> RequestTask {
-        return adaptersAutoTestsGetWithRequestBuilder(projectId: projectId, externalId: externalId, globalId: globalId, namespace: namespace, isNamespaceNull: isNamespaceNull, includeEmptyNamespaces: includeEmptyNamespaces, className: className, isClassnameNull: isClassnameNull, includeEmptyClassNames: includeEmptyClassNames, isDeleted: isDeleted, deleted: deleted, labels: labels, stabilityMinimal: stabilityMinimal, minStability: minStability, stabilityMaximal: stabilityMaximal, maxStability: maxStability, isFlaky: isFlaky, flaky: flaky, includeSteps: includeSteps, includeLabels: includeLabels, externalKey: externalKey, skip: skip, take: take, orderBy: orderBy, searchField: searchField, searchValue: searchValue).execute(apiResponseQueue) { result in
-            switch result {
-            case let .success(response):
-                completion(response.body, nil)
-            case let .failure(error):
-                completion(nil, error)
-            }
-        }
-    }
-
-    /**
-     - GET /adapters/autoTests
-     - API Key:
-       - type: apiKey Authorization (HEADER)
-       - name: PrivateToken
-     - API Key:
-       - type: apiKey backoffice 
-       - name: Identity.Application
-     - responseHeaders: [Pagination-Skip(Int), Pagination-Take(Int), Pagination-Pages(Int), Pagination-Total-Items(Int)]
-     - parameter projectId: (query) Project internal ID (optional)
-     - parameter externalId: (query) Autotest external ID (optional)
-     - parameter globalId: (query) Autotest global ID (optional)
-     - parameter namespace: (query) Namespace in which autotest is located (optional)
-     - parameter isNamespaceNull: (query) OBSOLETE: Use &#x60;includeEmptyNamespaces&#x60; instead (optional)
-     - parameter includeEmptyNamespaces: (query) If result must contain autotests without namespace (optional)
-     - parameter className: (query) Name of class in which autotest is located (optional)
-     - parameter isClassnameNull: (query) OBSOLETE: Use &#x60;includeEmptyClassNames&#x60; instead (optional)
-     - parameter includeEmptyClassNames: (query) If result must contain autotests without class (optional)
-     - parameter isDeleted: (query) OBSOLETE: Use &#x60;deleted&#x60; instead (optional)
-     - parameter deleted: (query) Is autotest deleted (optional)
-     - parameter labels: (query) Include only autotests with provided labels (optional)
-     - parameter stabilityMinimal: (query) OBSOLETE: Use &#x60;minStability&#x60; instead (optional)
-     - parameter minStability: (query) Minimum stability value of autotest (optional)
-     - parameter stabilityMaximal: (query) OBSOLETE: Use &#x60;maxStability&#x60; instead (optional)
-     - parameter maxStability: (query) Maximum stability value of autotest (optional)
-     - parameter isFlaky: (query) OBSOLETE: Use &#x60;flaky&#x60; instead (optional)
-     - parameter flaky: (query) Is autotest marked as \&quot;Flaky\&quot; (optional)
-     - parameter includeSteps: (query) If result must also include autotest steps (optional)
-     - parameter includeLabels: (query) If result must also include autotest labels (optional)
-     - parameter externalKey: (query) External key of autotest (optional)
-     - parameter skip: (query) Amount of items to be skipped (offset) (optional)
-     - parameter take: (query) Amount of items to be taken (limit) (optional)
-     - parameter orderBy: (query) SQL-like  ORDER BY statement (column1 ASC|DESC , column2 ASC|DESC) (optional)
-     - parameter searchField: (query) Property name for searching (optional)
-     - parameter searchValue: (query) Value for searching (optional)
-     - returns: RequestBuilder<[AutoTestModel]> 
-     */
-    @available(*, deprecated, message: "This operation is deprecated.")
-    open class func adaptersAutoTestsGetWithRequestBuilder(projectId: UUID? = nil, externalId: String? = nil, globalId: Int64? = nil, namespace: String? = nil, isNamespaceNull: Bool? = nil, includeEmptyNamespaces: Bool? = nil, className: String? = nil, isClassnameNull: Bool? = nil, includeEmptyClassNames: Bool? = nil, isDeleted: Bool? = nil, deleted: Bool? = nil, labels: [String]? = nil, stabilityMinimal: Int? = nil, minStability: Int? = nil, stabilityMaximal: Int? = nil, maxStability: Int? = nil, isFlaky: Bool? = nil, flaky: Bool? = nil, includeSteps: Bool? = nil, includeLabels: Bool? = nil, externalKey: String? = nil, skip: Int? = nil, take: Int? = nil, orderBy: String? = nil, searchField: String? = nil, searchValue: String? = nil) -> RequestBuilder<[AutoTestModel]> {
-        let localVariablePath = "/adapters/autoTests"
-        let localVariableURLString = AdaptersApiAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
-
-        var localVariableUrlComponents = URLComponents(string: localVariableURLString)
-        localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
-            "projectId": (wrappedValue: projectId?.encodeToJSON(), isExplode: true),
-            "externalId": (wrappedValue: externalId?.encodeToJSON(), isExplode: true),
-            "globalId": (wrappedValue: globalId?.encodeToJSON(), isExplode: true),
-            "namespace": (wrappedValue: namespace?.encodeToJSON(), isExplode: true),
-            "isNamespaceNull": (wrappedValue: isNamespaceNull?.encodeToJSON(), isExplode: true),
-            "includeEmptyNamespaces": (wrappedValue: includeEmptyNamespaces?.encodeToJSON(), isExplode: true),
-            "className": (wrappedValue: className?.encodeToJSON(), isExplode: true),
-            "isClassnameNull": (wrappedValue: isClassnameNull?.encodeToJSON(), isExplode: true),
-            "includeEmptyClassNames": (wrappedValue: includeEmptyClassNames?.encodeToJSON(), isExplode: true),
-            "isDeleted": (wrappedValue: isDeleted?.encodeToJSON(), isExplode: true),
-            "deleted": (wrappedValue: deleted?.encodeToJSON(), isExplode: true),
-            "labels": (wrappedValue: labels?.encodeToJSON(), isExplode: true),
-            "stabilityMinimal": (wrappedValue: stabilityMinimal?.encodeToJSON(), isExplode: true),
-            "minStability": (wrappedValue: minStability?.encodeToJSON(), isExplode: true),
-            "stabilityMaximal": (wrappedValue: stabilityMaximal?.encodeToJSON(), isExplode: true),
-            "maxStability": (wrappedValue: maxStability?.encodeToJSON(), isExplode: true),
-            "isFlaky": (wrappedValue: isFlaky?.encodeToJSON(), isExplode: true),
-            "flaky": (wrappedValue: flaky?.encodeToJSON(), isExplode: true),
-            "includeSteps": (wrappedValue: includeSteps?.encodeToJSON(), isExplode: true),
-            "includeLabels": (wrappedValue: includeLabels?.encodeToJSON(), isExplode: true),
-            "externalKey": (wrappedValue: externalKey?.encodeToJSON(), isExplode: true),
-            "Skip": (wrappedValue: skip?.encodeToJSON(), isExplode: true),
-            "Take": (wrappedValue: take?.encodeToJSON(), isExplode: true),
-            "OrderBy": (wrappedValue: orderBy?.encodeToJSON(), isExplode: true),
-            "SearchField": (wrappedValue: searchField?.encodeToJSON(), isExplode: true),
-            "SearchValue": (wrappedValue: searchValue?.encodeToJSON(), isExplode: true),
-        ])
-
-        let localVariableNillableHeaders: [String: Any?] = [
-            :
-        ]
-
-        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
-
-        let localVariableRequestBuilder: RequestBuilder<[AutoTestModel]>.Type = AdaptersApiAPI.requestBuilderFactory.getBuilder()
-
-        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true)
     }
 
     /**
@@ -264,8 +136,8 @@ open class AutoTestsAPI {
        - type: apiKey Authorization (HEADER)
        - name: PrivateToken
      - API Key:
-       - type: apiKey backoffice 
-       - name: Identity.Application
+       - type: apiKey session 
+       - name: Cookies
      - parameter id: (path) Internal (UUID) or global (integer) identifier 
      - returns: RequestBuilder<AutoTestApiResult> 
      */
@@ -318,8 +190,8 @@ open class AutoTestsAPI {
        - type: apiKey Authorization (HEADER)
        - name: PrivateToken
      - API Key:
-       - type: apiKey backoffice 
-       - name: Identity.Application
+       - type: apiKey session 
+       - name: Cookies
      - parameter id: (path)  
      - parameter operation: (body)  (optional)
      - returns: RequestBuilder<Void> 
@@ -372,8 +244,8 @@ open class AutoTestsAPI {
        - type: apiKey Authorization (HEADER)
        - name: PrivateToken
      - API Key:
-       - type: apiKey backoffice 
-       - name: Identity.Application
+       - type: apiKey session 
+       - name: Cookies
      - parameter id: (path) Internal (UUID) or global (integer) identifier 
      - parameter workItemId: (query) Internal (UUID) or global (integer) identifier (optional)
      - returns: RequestBuilder<Void> 
@@ -430,8 +302,8 @@ open class AutoTestsAPI {
        - type: apiKey Authorization (HEADER)
        - name: PrivateToken
      - API Key:
-       - type: apiKey backoffice 
-       - name: Identity.Application
+       - type: apiKey session 
+       - name: Cookies
      - parameter id: (path) Internal (UUID) or global (integer) identifier 
      - parameter isDeleted: (query)  (optional)
      - parameter isWorkItemDeleted: (query)  (optional, default to false)
@@ -489,8 +361,8 @@ open class AutoTestsAPI {
        - type: apiKey Authorization (HEADER)
        - name: PrivateToken
      - API Key:
-       - type: apiKey backoffice 
-       - name: Identity.Application
+       - type: apiKey session 
+       - name: Cookies
      - parameter id: (path) Internal (UUID) or global (integer) identifier 
      - parameter workItemIdApiModel: (body)  (optional)
      - returns: RequestBuilder<Void> 
@@ -542,8 +414,8 @@ open class AutoTestsAPI {
        - type: apiKey Authorization (HEADER)
        - name: PrivateToken
      - API Key:
-       - type: apiKey backoffice 
-       - name: Identity.Application
+       - type: apiKey session 
+       - name: Cookies
      - parameter autoTestCreateApiModel: (body)  (optional)
      - returns: RequestBuilder<AutoTestApiResult> 
      */
@@ -591,8 +463,8 @@ open class AutoTestsAPI {
        - type: apiKey Authorization (HEADER)
        - name: PrivateToken
      - API Key:
-       - type: apiKey backoffice 
-       - name: Identity.Application
+       - type: apiKey session 
+       - name: Cookies
      - parameter autoTestUpdateApiModel: (body)  (optional)
      - returns: RequestBuilder<Void> 
      */
@@ -645,8 +517,8 @@ open class AutoTestsAPI {
        - type: apiKey Authorization (HEADER)
        - name: PrivateToken
      - API Key:
-       - type: apiKey backoffice 
-       - name: Identity.Application
+       - type: apiKey session 
+       - name: Cookies
      - responseHeaders: [Pagination-Skip(Int), Pagination-Take(Int), Pagination-Pages(Int), Pagination-Total-Items(Int)]
      - parameter skip: (query) Amount of items to be skipped (offset) (optional)
      - parameter take: (query) Amount of items to be taken (limit) (optional)

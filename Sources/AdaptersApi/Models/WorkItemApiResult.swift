@@ -32,6 +32,7 @@ public struct WorkItemApiResult: Codable, JSONEncodable, Hashable {
     public var state: WorkItemStateApiModel
     /** Priority level of the work item */
     public var priority: WorkItemPriorityApiModel
+    /** Indicates whether the work item is automated */
     public var isAutomated: Bool
     /** Set of custom attributes associated with the work item */
     public var attributes: [String: AnyCodable]
@@ -51,6 +52,8 @@ public struct WorkItemApiResult: Codable, JSONEncodable, Hashable {
     public var iterations: [IterationModel]
     /** Automated tests associated with the work item */
     public var autoTests: [AutoTestModel]
+    /** Set of related test cases linked to the work item.  If the current work item is manual test case, the field contains related auto test cases.  If the current work item is auto test case, the field contains related manual test cases. */
+    public var relatedWorkItems: [RelatedTestCaseApiModel]
     /** Files attached to the work item */
     public var attachments: [AttachmentModel]
     /** Set of links related to the work item */
@@ -59,8 +62,10 @@ public struct WorkItemApiResult: Codable, JSONEncodable, Hashable {
     public var parameters: [WorkItemParameterKeyApiResult]
     /** Indicates whether the work item is marked as deleted */
     public var isDeleted: Bool
+    /** Full namespace of the work item */
+    public var namespace: String?
 
-    public init(id: UUID, globalId: Int64, projectId: UUID, sectionId: UUID, name: String, description: String? = nil, entityTypeName: WorkItemEntityTypeApiModel, duration: Int, state: WorkItemStateApiModel, priority: WorkItemPriorityApiModel, isAutomated: Bool, attributes: [String: AnyCodable], tags: [TagModel], sectionPreconditionSteps: [StepModel], sectionPostconditionSteps: [StepModel], preconditionSteps: [StepModel], steps: [StepModel], postconditionSteps: [StepModel], iterations: [IterationModel], autoTests: [AutoTestModel], attachments: [AttachmentModel], links: [LinkModel], parameters: [WorkItemParameterKeyApiResult], isDeleted: Bool) {
+    public init(id: UUID, globalId: Int64, projectId: UUID, sectionId: UUID, name: String, description: String? = nil, entityTypeName: WorkItemEntityTypeApiModel, duration: Int, state: WorkItemStateApiModel, priority: WorkItemPriorityApiModel, isAutomated: Bool, attributes: [String: AnyCodable], tags: [TagModel], sectionPreconditionSteps: [StepModel], sectionPostconditionSteps: [StepModel], preconditionSteps: [StepModel], steps: [StepModel], postconditionSteps: [StepModel], iterations: [IterationModel], autoTests: [AutoTestModel], relatedWorkItems: [RelatedTestCaseApiModel], attachments: [AttachmentModel], links: [LinkModel], parameters: [WorkItemParameterKeyApiResult], isDeleted: Bool, namespace: String? = nil) {
         self.id = id
         self.globalId = globalId
         self.projectId = projectId
@@ -81,10 +86,12 @@ public struct WorkItemApiResult: Codable, JSONEncodable, Hashable {
         self.postconditionSteps = postconditionSteps
         self.iterations = iterations
         self.autoTests = autoTests
+        self.relatedWorkItems = relatedWorkItems
         self.attachments = attachments
         self.links = links
         self.parameters = parameters
         self.isDeleted = isDeleted
+        self.namespace = namespace
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
@@ -108,10 +115,12 @@ public struct WorkItemApiResult: Codable, JSONEncodable, Hashable {
         case postconditionSteps
         case iterations
         case autoTests
+        case relatedWorkItems
         case attachments
         case links
         case parameters
         case isDeleted
+        case namespace
     }
 
     // Encodable protocol methods
@@ -138,10 +147,12 @@ public struct WorkItemApiResult: Codable, JSONEncodable, Hashable {
         try container.encode(postconditionSteps, forKey: .postconditionSteps)
         try container.encode(iterations, forKey: .iterations)
         try container.encode(autoTests, forKey: .autoTests)
+        try container.encode(relatedWorkItems, forKey: .relatedWorkItems)
         try container.encode(attachments, forKey: .attachments)
         try container.encode(links, forKey: .links)
         try container.encode(parameters, forKey: .parameters)
         try container.encode(isDeleted, forKey: .isDeleted)
+        try container.encodeIfPresent(namespace, forKey: .namespace)
     }
 }
 

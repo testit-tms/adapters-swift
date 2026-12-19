@@ -20,7 +20,7 @@ public struct CustomAttributeSearchApiResult: Codable, JSONEncodable, Hashable {
     public var id: UUID
     /** Optional code identifier for the attribute */
     public var code: String?
-    /** Collection of the attribute options   Available for attributes of type `options` and `multiple options` only */
+    /** Collection of the attribute options      Available for attributes of type `options` and `multiple options` only */
     public var options: [CustomAttributeOptionApiResult]
     /** Type of the attribute */
     public var type: CustomAttributeType
@@ -38,7 +38,7 @@ public struct CustomAttributeSearchApiResult: Codable, JSONEncodable, Hashable {
     public var isReadOnly: Bool
     /** Indicates if the attribute is system */
     public var isSystem: Bool
-    /** Collection of the attribute targets   Defines where the attribute can be used (e.g., TestCases, AutoTestCases, TestPlans) */
+    /** Collection of the attribute targets      Defines where the attribute can be used (e.g., TestCases, AutoTestCases, TestPlans) */
     public var targets: [String]
 
     public init(workItemUsage: [ProjectShortestApiResult], testPlanUsage: [ProjectShortestApiResult], id: UUID, code: String? = nil, options: [CustomAttributeOptionApiResult], type: CustomAttributeType, isDeleted: Bool, name: String, isEnabled: Bool, isRequired: Bool, isGlobal: Bool, isReadOnly: Bool, isSystem: Bool, targets: [String]) {

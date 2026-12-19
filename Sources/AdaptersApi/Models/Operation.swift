@@ -17,7 +17,7 @@ public struct Operation: Codable, JSONEncodable, Hashable {
     public var op: String?
     public var from: String?
 
-    public init(value: AnyCodable? = nil, path: String? = nil, op: String? = nil, from: String? = nil) {
+    public init(value: AnyCodable?, path: String? = nil, op: String? = nil, from: String? = nil) {
         self.value = value
         self.path = path
         self.op = op
@@ -35,7 +35,7 @@ public struct Operation: Codable, JSONEncodable, Hashable {
 
     public func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
-        try container.encodeIfPresent(value, forKey: .value)
+        try container.encode(value, forKey: .value)
         try container.encodeIfPresent(path, forKey: .path)
         try container.encodeIfPresent(op, forKey: .op)
         try container.encodeIfPresent(from, forKey: .from)

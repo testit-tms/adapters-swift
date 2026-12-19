@@ -18,9 +18,9 @@ public struct TestRunApiResult: Codable, JSONEncodable, Hashable {
     public var name: String
     /** Test run description */
     public var description: String?
-    /** Test run launch source              Once launch source is specified it cannot be updated. */
+    /** Test run launch source                Once launch source is specified it cannot be updated. */
     public var launchSource: String?
-    /** Project unique identifier              This property is used to link test run with project. */
+    /** Project unique identifier                This property is used to link test run with project. */
     public var projectId: UUID
     /** Test run state */
     @available(*, deprecated, message: "This property is deprecated.")

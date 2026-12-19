@@ -14,7 +14,7 @@ import AnyCodable
 public struct LayerApiModel: Codable, JSONEncodable, Hashable {
 
     static let nameRule = StringRule(minLength: 1, maxLength: nil, pattern: nil)
-    /** Name of the test pyramid layer.              Available layers:              * Unit * Component * API * UI * E2E * Contract */
+    /** Name of the test pyramid layer.                Available layers:                * Unit  * Component  * API  * UI  * E2E  * Contract */
     public var name: String
     /** Source of the test pyramid layer. */
     public var source: LayerSource
