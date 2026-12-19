@@ -14,6 +14,8 @@ public struct StepModel: Codable, JSONEncodable, Hashable {
 
     /** Nested shared steps are allowed */
     public var workItem: SharedStepModel?
+    /** Filled for auto test cases from the linked autotest */
+    public var steps: [StepModel]?
     public var id: UUID
     public var action: String?
     public var expected: String?
@@ -21,8 +23,9 @@ public struct StepModel: Codable, JSONEncodable, Hashable {
     public var comments: String?
     public var workItemId: UUID?
 
-    public init(workItem: SharedStepModel? = nil, id: UUID, action: String? = nil, expected: String? = nil, testData: String? = nil, comments: String? = nil, workItemId: UUID? = nil) {
+    public init(workItem: SharedStepModel? = nil, steps: [StepModel]? = nil, id: UUID, action: String? = nil, expected: String? = nil, testData: String? = nil, comments: String? = nil, workItemId: UUID? = nil) {
         self.workItem = workItem
+        self.steps = steps
         self.id = id
         self.action = action
         self.expected = expected
@@ -33,6 +36,7 @@ public struct StepModel: Codable, JSONEncodable, Hashable {
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
         case workItem
+        case steps
         case id
         case action
         case expected
@@ -46,6 +50,7 @@ public struct StepModel: Codable, JSONEncodable, Hashable {
     public func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(workItem, forKey: .workItem)
+        try container.encodeIfPresent(steps, forKey: .steps)
         try container.encode(id, forKey: .id)
         try container.encodeIfPresent(action, forKey: .action)
         try container.encodeIfPresent(expected, forKey: .expected)

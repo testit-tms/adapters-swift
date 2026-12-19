@@ -40,8 +40,8 @@ open class WorkItemsAPI {
        - type: apiKey Authorization (HEADER)
        - name: PrivateToken
      - API Key:
-       - type: apiKey backoffice 
-       - name: Identity.Application
+       - type: apiKey session 
+       - name: Cookies
      - parameter id: (path) Internal (UUID) or global (integer) identifier 
      - parameter versionId: (query)  (optional)
      - parameter versionNumber: (query)  (optional)
@@ -73,6 +73,100 @@ open class WorkItemsAPI {
     }
 
     /**
+     Get test results history of work item
+     
+     - parameter id: (path)  
+     - parameter from: (query) Take results from this date (optional)
+     - parameter to: (query) Take results until this date (optional)
+     - parameter configurationIds: (query) Identifiers of test result configurations (optional)
+     - parameter testPlanId: (query) Identifier of test plan which contains test results (optional)
+     - parameter userIds: (query) Identifiers of users who set test results (optional)
+     - parameter statusCodes: (query) List of status codes of test results (optional)
+     - parameter automated: (query) If result must consist of only manual/automated test results (optional)
+     - parameter testRunId: (query) Identifier of test run which contains test results (optional)
+     - parameter skip: (query) Amount of items to be skipped (offset) (optional)
+     - parameter take: (query) Amount of items to be taken (limit) (optional)
+     - parameter orderBy: (query) SQL-like  ORDER BY statement (column1 ASC|DESC , column2 ASC|DESC) (optional)
+     - parameter searchField: (query) Property name for searching (optional)
+     - parameter searchValue: (query) Value for searching (optional)
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func adaptersWorkItemsIdTestResultsHistoryGet(id: UUID, from: Date? = nil, to: Date? = nil, configurationIds: [UUID]? = nil, testPlanId: UUID? = nil, userIds: [UUID]? = nil, statusCodes: [String]? = nil, automated: Bool? = nil, testRunId: UUID? = nil, skip: Int? = nil, take: Int? = nil, orderBy: String? = nil, searchField: String? = nil, searchValue: String? = nil, apiResponseQueue: DispatchQueue = AdaptersApiAPI.apiResponseQueue, completion: @escaping ((_ data: [TestResultHistoryReportApiResult]?, _ error: Error?) -> Void)) -> RequestTask {
+        return adaptersWorkItemsIdTestResultsHistoryGetWithRequestBuilder(id: id, from: from, to: to, configurationIds: configurationIds, testPlanId: testPlanId, userIds: userIds, statusCodes: statusCodes, automated: automated, testRunId: testRunId, skip: skip, take: take, orderBy: orderBy, searchField: searchField, searchValue: searchValue).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Get test results history of work item
+     - GET /adapters/workItems/{id}/testResults/history
+     - API Key:
+       - type: apiKey Authorization (HEADER)
+       - name: PrivateToken
+     - API Key:
+       - type: apiKey session 
+       - name: Cookies
+     - responseHeaders: [Pagination-Skip(Int), Pagination-Take(Int), Pagination-Pages(Int), Pagination-Total-Items(Int)]
+     - parameter id: (path)  
+     - parameter from: (query) Take results from this date (optional)
+     - parameter to: (query) Take results until this date (optional)
+     - parameter configurationIds: (query) Identifiers of test result configurations (optional)
+     - parameter testPlanId: (query) Identifier of test plan which contains test results (optional)
+     - parameter userIds: (query) Identifiers of users who set test results (optional)
+     - parameter statusCodes: (query) List of status codes of test results (optional)
+     - parameter automated: (query) If result must consist of only manual/automated test results (optional)
+     - parameter testRunId: (query) Identifier of test run which contains test results (optional)
+     - parameter skip: (query) Amount of items to be skipped (offset) (optional)
+     - parameter take: (query) Amount of items to be taken (limit) (optional)
+     - parameter orderBy: (query) SQL-like  ORDER BY statement (column1 ASC|DESC , column2 ASC|DESC) (optional)
+     - parameter searchField: (query) Property name for searching (optional)
+     - parameter searchValue: (query) Value for searching (optional)
+     - returns: RequestBuilder<[TestResultHistoryReportApiResult]> 
+     */
+    open class func adaptersWorkItemsIdTestResultsHistoryGetWithRequestBuilder(id: UUID, from: Date? = nil, to: Date? = nil, configurationIds: [UUID]? = nil, testPlanId: UUID? = nil, userIds: [UUID]? = nil, statusCodes: [String]? = nil, automated: Bool? = nil, testRunId: UUID? = nil, skip: Int? = nil, take: Int? = nil, orderBy: String? = nil, searchField: String? = nil, searchValue: String? = nil) -> RequestBuilder<[TestResultHistoryReportApiResult]> {
+        var localVariablePath = "/adapters/workItems/{id}/testResults/history"
+        let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
+        let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
+        let localVariableURLString = AdaptersApiAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        var localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
+            "from": (wrappedValue: from?.encodeToJSON(), isExplode: true),
+            "to": (wrappedValue: to?.encodeToJSON(), isExplode: true),
+            "configurationIds": (wrappedValue: configurationIds?.encodeToJSON(), isExplode: true),
+            "testPlanId": (wrappedValue: testPlanId?.encodeToJSON(), isExplode: true),
+            "userIds": (wrappedValue: userIds?.encodeToJSON(), isExplode: true),
+            "statusCodes": (wrappedValue: statusCodes?.encodeToJSON(), isExplode: true),
+            "automated": (wrappedValue: automated?.encodeToJSON(), isExplode: true),
+            "testRunId": (wrappedValue: testRunId?.encodeToJSON(), isExplode: true),
+            "Skip": (wrappedValue: skip?.encodeToJSON(), isExplode: true),
+            "Take": (wrappedValue: take?.encodeToJSON(), isExplode: true),
+            "OrderBy": (wrappedValue: orderBy?.encodeToJSON(), isExplode: true),
+            "SearchField": (wrappedValue: searchField?.encodeToJSON(), isExplode: true),
+            "SearchValue": (wrappedValue: searchValue?.encodeToJSON(), isExplode: true),
+        ])
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<[TestResultHistoryReportApiResult]>.Type = AdaptersApiAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true)
+    }
+
+    /**
      Creates work item
      
      - parameter createWorkItemApiModel: (body)  (optional)
@@ -98,8 +192,8 @@ open class WorkItemsAPI {
        - type: apiKey Authorization (HEADER)
        - name: PrivateToken
      - API Key:
-       - type: apiKey backoffice 
-       - name: Identity.Application
+       - type: apiKey session 
+       - name: Cookies
      - parameter createWorkItemApiModel: (body)  (optional)
      - returns: RequestBuilder<WorkItemApiResult> 
      */
@@ -119,6 +213,55 @@ open class WorkItemsAPI {
         let localVariableRequestBuilder: RequestBuilder<WorkItemApiResult>.Type = AdaptersApiAPI.requestBuilderFactory.getBuilder()
 
         return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true)
+    }
+
+    /**
+     Updates work item
+     
+     - parameter updateWorkItemApiModel: (body)  (optional)
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func adaptersWorkItemsPut(updateWorkItemApiModel: UpdateWorkItemApiModel? = nil, apiResponseQueue: DispatchQueue = AdaptersApiAPI.apiResponseQueue, completion: @escaping ((_ data: Void?, _ error: Error?) -> Void)) -> RequestTask {
+        return adaptersWorkItemsPutWithRequestBuilder(updateWorkItemApiModel: updateWorkItemApiModel).execute(apiResponseQueue) { result in
+            switch result {
+            case .success:
+                completion((), nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Updates work item
+     - PUT /adapters/workItems
+     - API Key:
+       - type: apiKey Authorization (HEADER)
+       - name: PrivateToken
+     - API Key:
+       - type: apiKey session 
+       - name: Cookies
+     - parameter updateWorkItemApiModel: (body)  (optional)
+     - returns: RequestBuilder<Void> 
+     */
+    open class func adaptersWorkItemsPutWithRequestBuilder(updateWorkItemApiModel: UpdateWorkItemApiModel? = nil) -> RequestBuilder<Void> {
+        let localVariablePath = "/adapters/workItems"
+        let localVariableURLString = AdaptersApiAPI.basePath + localVariablePath
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: updateWorkItemApiModel)
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            "Content-Type": "application/json",
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<Void>.Type = AdaptersApiAPI.requestBuilderFactory.getNonDecodableBuilder()
+
+        return localVariableRequestBuilder.init(method: "PUT", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true)
     }
 
     /**
@@ -152,8 +295,8 @@ open class WorkItemsAPI {
        - type: apiKey Authorization (HEADER)
        - name: PrivateToken
      - API Key:
-       - type: apiKey backoffice 
-       - name: Identity.Application
+       - type: apiKey session 
+       - name: Cookies
      - responseHeaders: [Pagination-Skip(Int), Pagination-Take(Int), Pagination-Pages(Int), Pagination-Total-Items(Int)]
      - parameter skip: (query) Amount of items to be skipped (offset) (optional)
      - parameter take: (query) Amount of items to be taken (limit) (optional)

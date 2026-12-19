@@ -42,12 +42,10 @@ public struct WorkItemShortApiResult: Codable, JSONEncodable, Hashable {
     public var isDeleted: Bool
     /** Array of tag names of Work Item */
     public var tagNames: [String]?
-    /** Set of iterations related to Work Item */
-    public var iterations: [IterationApiResult]
     /** Set of links related to Work Item */
     public var links: [LinkShortApiResult]
 
-    public init(id: UUID, name: String, entityTypeName: String, projectId: UUID, sectionId: UUID, sectionName: String, isAutomated: Bool, globalId: Int64, duration: Int64, attributes: [String: AnyCodable]? = nil, state: WorkItemStates, priority: WorkItemPriorityModel, sourceType: WorkItemSourceTypeModel, isDeleted: Bool, tagNames: [String]? = nil, iterations: [IterationApiResult], links: [LinkShortApiResult]) {
+    public init(id: UUID, name: String, entityTypeName: String, projectId: UUID, sectionId: UUID, sectionName: String, isAutomated: Bool, globalId: Int64, duration: Int64, attributes: [String: AnyCodable]? = nil, state: WorkItemStates, priority: WorkItemPriorityModel, sourceType: WorkItemSourceTypeModel, isDeleted: Bool, tagNames: [String]? = nil, links: [LinkShortApiResult]) {
         self.id = id
         self.name = name
         self.entityTypeName = entityTypeName
@@ -63,7 +61,6 @@ public struct WorkItemShortApiResult: Codable, JSONEncodable, Hashable {
         self.sourceType = sourceType
         self.isDeleted = isDeleted
         self.tagNames = tagNames
-        self.iterations = iterations
         self.links = links
     }
 
@@ -83,7 +80,6 @@ public struct WorkItemShortApiResult: Codable, JSONEncodable, Hashable {
         case sourceType
         case isDeleted
         case tagNames
-        case iterations
         case links
     }
 
@@ -106,7 +102,6 @@ public struct WorkItemShortApiResult: Codable, JSONEncodable, Hashable {
         try container.encode(sourceType, forKey: .sourceType)
         try container.encode(isDeleted, forKey: .isDeleted)
         try container.encodeIfPresent(tagNames, forKey: .tagNames)
-        try container.encode(iterations, forKey: .iterations)
         try container.encode(links, forKey: .links)
     }
 }

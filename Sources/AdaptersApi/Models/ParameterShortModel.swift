@@ -17,16 +17,19 @@ public struct ParameterShortModel: Codable, JSONEncodable, Hashable {
     public var id: UUID
     public var sharedStepId: UUID?
     public var parameterKeyId: UUID
+    /** Indicates that the parameter option is deleted */
+    public var isDeleted: Bool
     /** Value of the parameter */
     public var value: String
     /** Key of the parameter */
     public var name: String
     public var projectIds: [UUID]
 
-    public init(id: UUID, sharedStepId: UUID? = nil, parameterKeyId: UUID, value: String, name: String, projectIds: [UUID]) {
+    public init(id: UUID, sharedStepId: UUID? = nil, parameterKeyId: UUID, isDeleted: Bool, value: String, name: String, projectIds: [UUID]) {
         self.id = id
         self.sharedStepId = sharedStepId
         self.parameterKeyId = parameterKeyId
+        self.isDeleted = isDeleted
         self.value = value
         self.name = name
         self.projectIds = projectIds
@@ -36,6 +39,7 @@ public struct ParameterShortModel: Codable, JSONEncodable, Hashable {
         case id
         case sharedStepId
         case parameterKeyId
+        case isDeleted
         case value
         case name
         case projectIds
@@ -48,6 +52,7 @@ public struct ParameterShortModel: Codable, JSONEncodable, Hashable {
         try container.encode(id, forKey: .id)
         try container.encodeIfPresent(sharedStepId, forKey: .sharedStepId)
         try container.encode(parameterKeyId, forKey: .parameterKeyId)
+        try container.encode(isDeleted, forKey: .isDeleted)
         try container.encode(value, forKey: .value)
         try container.encode(name, forKey: .name)
         try container.encode(projectIds, forKey: .projectIds)

@@ -39,8 +39,8 @@ open class ProjectAttributesAPI {
        - type: apiKey Authorization (HEADER)
        - name: PrivateToken
      - API Key:
-       - type: apiKey backoffice 
-       - name: Identity.Application
+       - type: apiKey session 
+       - name: Cookies
      - parameter projectId: (path)  
      - parameter customAttributePutModel: (body)  (optional)
      - returns: RequestBuilder<Void> 
@@ -98,8 +98,8 @@ open class ProjectAttributesAPI {
        - type: apiKey Authorization (HEADER)
        - name: PrivateToken
      - API Key:
-       - type: apiKey backoffice 
-       - name: Identity.Application
+       - type: apiKey session 
+       - name: Cookies
      - responseHeaders: [Pagination-Skip(Int), Pagination-Take(Int), Pagination-Pages(Int), Pagination-Total-Items(Int)]
      - parameter projectId: (path)  
      - parameter skip: (query) Amount of items to be skipped (offset) (optional)

@@ -19,7 +19,7 @@ public struct GlobalCustomAttributePostApiModel: Codable, JSONEncodable, Hashabl
     public var isEnabled: Bool?
     /** Indicates whether the attribute value is mandatory to specify */
     public var isRequired: Bool?
-    /** Collection of attribute options   Available for attributes of type `options` and `multiple options` only */
+    /** Collection of attribute options      Available for attributes of type `options` and `multiple options` only */
     public var options: [CustomAttributeOptionPostApiModel]?
     /** Type of attribute */
     public var type: CustomAttributeType

@@ -21,7 +21,7 @@ public struct CustomAttributeModel: Codable, JSONEncodable, Hashable {
     public var type: CustomAttributeTypesEnum
     /** Collection of the attribute options. */
     public var options: [CustomAttributeOptionModel]
-    /** Collection of the attribute targets.   Defines where the attribute can be used (e.g., TestCases, AutoTestCases, TestPlans). */
+    /** Collection of the attribute targets.      Defines where the attribute can be used (e.g., TestCases, AutoTestCases, TestPlans). */
     public var targets: [String]
     /** Indicates if the attribute is read-only. */
     public var isReadOnly: Bool
