@@ -11,7 +11,7 @@ enum TmsNetworkRetry {
     private static let log = OSLog(subsystem: "TestItAdapter", category: "TmsNetworkRetry")
 
     static func isTransient(_ error: Error) -> Bool {
-        if case let ErrorResponse.error(code, _, _, underlying) = error {
+        if case let AdaptersApi.ErrorResponse.error(code, _, _, underlying) = error {
             if code >= 400 { return false }
             return isTransient(underlying)
         }
@@ -45,21 +45,22 @@ enum TmsNetworkRetry {
     }
 }
 
-final class RetryingRequestBuilderFactory: RequestBuilderFactory {
-    func getNonDecodableBuilder<T>() -> RequestBuilder<T>.Type {
+// Qualify AdaptersApi types: this module also vendors SyncStorage copies of the same names.
+final class RetryingRequestBuilderFactory: AdaptersApi.RequestBuilderFactory {
+    func getNonDecodableBuilder<T>() -> AdaptersApi.RequestBuilder<T>.Type {
         RetryingURLSessionRequestBuilder<T>.self
     }
 
-    func getBuilder<T: Decodable>() -> RequestBuilder<T>.Type {
+    func getBuilder<T: Decodable>() -> AdaptersApi.RequestBuilder<T>.Type {
         RetryingURLSessionDecodableRequestBuilder<T>.self
     }
 }
 
-class RetryingURLSessionRequestBuilder<T>: URLSessionRequestBuilder<T>, @unchecked Sendable {
+class RetryingURLSessionRequestBuilder<T>: AdaptersApi.URLSessionRequestBuilder<T>, @unchecked Sendable {
     override func execute(
         _ apiResponseQueue: DispatchQueue = AdaptersApiAPI.apiResponseQueue,
-        _ completion: @escaping (Swift.Result<Response<T>, ErrorResponse>) -> Void
-    ) -> RequestTask {
+        _ completion: @escaping (Swift.Result<AdaptersApi.Response<T>, AdaptersApi.ErrorResponse>) -> Void
+    ) -> AdaptersApi.RequestTask {
         retry(attempt: 1, queue: apiResponseQueue, completion: completion)
         return requestTask
     }
@@ -67,7 +68,7 @@ class RetryingURLSessionRequestBuilder<T>: URLSessionRequestBuilder<T>, @uncheck
     fileprivate func retry(
         attempt: Int,
         queue: DispatchQueue,
-        completion: @escaping (Swift.Result<Response<T>, ErrorResponse>) -> Void
+        completion: @escaping (Swift.Result<AdaptersApi.Response<T>, AdaptersApi.ErrorResponse>) -> Void
     ) {
         _ = super.execute(queue) { [weak self] result in
             guard let self else {
@@ -89,11 +90,11 @@ class RetryingURLSessionRequestBuilder<T>: URLSessionRequestBuilder<T>, @uncheck
     }
 }
 
-final class RetryingURLSessionDecodableRequestBuilder<T: Decodable>: URLSessionDecodableRequestBuilder<T>, @unchecked Sendable {
+final class RetryingURLSessionDecodableRequestBuilder<T: Decodable>: AdaptersApi.URLSessionDecodableRequestBuilder<T>, @unchecked Sendable {
     override func execute(
         _ apiResponseQueue: DispatchQueue = AdaptersApiAPI.apiResponseQueue,
-        _ completion: @escaping (Swift.Result<Response<T>, ErrorResponse>) -> Void
-    ) -> RequestTask {
+        _ completion: @escaping (Swift.Result<AdaptersApi.Response<T>, AdaptersApi.ErrorResponse>) -> Void
+    ) -> AdaptersApi.RequestTask {
         retry(attempt: 1, queue: apiResponseQueue, completion: completion)
         return requestTask
     }
@@ -101,7 +102,7 @@ final class RetryingURLSessionDecodableRequestBuilder<T: Decodable>: URLSessionD
     private func retry(
         attempt: Int,
         queue: DispatchQueue,
-        completion: @escaping (Swift.Result<Response<T>, ErrorResponse>) -> Void
+        completion: @escaping (Swift.Result<AdaptersApi.Response<T>, AdaptersApi.ErrorResponse>) -> Void
     ) {
         _ = super.execute(queue) { [weak self] result in
             guard let self else {
