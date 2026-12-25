@@ -33,6 +33,7 @@ class TmsApiClient: ApiClient {
         AdaptersApiAPI.basePath = baseUrl
         AdaptersApiAPI.customHeaders["Authorization"] = TmsApiClient.AUTH_PREFIX + " " + self.clientConfiguration.privateToken
         AdaptersApiAPI.apiResponseQueue = DispatchQueue.global(qos: .background)
+        AdaptersApiAPI.requestBuilderFactory = RetryingRequestBuilderFactory()
         
         Self.logger.debug("TmsApiClient initialized.")
     }
