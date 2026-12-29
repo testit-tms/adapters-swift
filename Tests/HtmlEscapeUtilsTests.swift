@@ -21,7 +21,7 @@ class HtmlEscapeUtilsTests: XCTestCase {
     func testEscapeHtmlTags_WithSimpleHtmlTags_ShouldEscape() {
         // Arrange
         let input = "<script>alert('xss')</script>"
-        let expected = "\\<script>alert('xss')\\</script>"
+        let expected = "&lt;script&gt;alert('xss')&lt;/script&gt;"
         
         // Act
         let result = HtmlEscapeUtils.escapeHtmlTags(input)
@@ -33,7 +33,7 @@ class HtmlEscapeUtilsTests: XCTestCase {
     func testEscapeHtmlTags_WithComplexHtmlTags_ShouldEscape() {
         // Arrange
         let input = "<div class=\"test\"><p>Hello <b>World</b></p></div>"
-        let expected = "\\<div class=\"test\">\\<p>Hello \\<b>World\\</b>\\</p>\\</div>"
+        let expected = "&lt;div class=\"test\"&gt;&lt;p&gt;Hello &lt;b&gt;World&lt;/b&gt;&lt;/p&gt;&lt;/div&gt;"
         
         // Act
         let result = HtmlEscapeUtils.escapeHtmlTags(input)
@@ -45,7 +45,7 @@ class HtmlEscapeUtilsTests: XCTestCase {
     func testEscapeHtmlTags_WithSelfClosingTags_ShouldEscape() {
         // Arrange
         let input = "<img src=\"test.jpg\" /><br/>"
-        let expected = "\\<img src=\"test.jpg\" />\\<br/>"
+        let expected = "&lt;img src=\"test.jpg\" /&gt;&lt;br/&gt;"
         
         // Act
         let result = HtmlEscapeUtils.escapeHtmlTags(input)
@@ -78,7 +78,7 @@ class HtmlEscapeUtilsTests: XCTestCase {
     
     func testEscapeHtmlTags_WithAlreadyEscapedContent_ShouldNotDoubleEscape() {
         // Arrange
-        let input = "\\<script>alert('test')\\</script>"
+        let input = "&lt;script&gt;alert('test')&lt;/script&gt;"
         
         // Act
         let result = HtmlEscapeUtils.escapeHtmlTags(input)
@@ -89,8 +89,8 @@ class HtmlEscapeUtilsTests: XCTestCase {
     
     func testEscapeHtmlTags_WithMixedEscapedAndUnescaped_ShouldEscapeOnlyUnescaped() {
         // Arrange
-        let input = "\\<div><p>test</p>\\</div>"
-        let expected = "\\<div>\\<p>test\\</p>\\</div>"
+        let input = "&lt;div&gt;<p>test</p>&lt;/div&gt;"
+        let expected = "&lt;div&gt;&lt;p&gt;test&lt;/p&gt;&lt;/div&gt;"
         
         // Act
         let result = HtmlEscapeUtils.escapeHtmlTags(input)
@@ -148,7 +148,7 @@ class HtmlEscapeUtilsTests: XCTestCase {
         // Arrange
         setenv("NO_ESCAPE_HTML", "false", 1)
         let input = "<script>test</script>"
-        let expected = "\\<script>test\\</script>"
+        let expected = "&lt;script&gt;test&lt;/script&gt;"
         
         // Act
         let result = HtmlEscapeUtils.escapeHtmlTags(input)
@@ -162,7 +162,7 @@ class HtmlEscapeUtilsTests: XCTestCase {
     func testEscapeHtmlInStringArray_WithHtmlTags_ShouldEscapeAll() {
         // Arrange
         let input = ["<div>test1</div>", "normal text", "<p>test2</p>"]
-        let expected = ["\\<div>test1\\</div>", "normal text", "\\<p>test2\\</p>"]
+        let expected = ["&lt;div&gt;test1&lt;/div&gt;", "normal text", "&lt;p&gt;test2&lt;/p&gt;"]
         
         // Act
         let result = HtmlEscapeUtils.escapeHtmlInStringArray(input)
@@ -216,9 +216,9 @@ class HtmlEscapeUtilsTests: XCTestCase {
         mockModel.escapeHtmlProperties()
         
         // Assert
-        XCTAssertEqual(mockModel.name, "\\<script>Test Name\\</script>")
-        XCTAssertEqual(mockModel.description, "\\<div>Test Description\\</div>")
-        XCTAssertEqual(mockModel.steps, ["\\<p>Step 1\\</p>", "Normal step", "\\<b>Step 3\\</b>"])
+        XCTAssertEqual(mockModel.name, "&lt;script&gt;Test Name&lt;/script&gt;")
+        XCTAssertEqual(mockModel.description, "&lt;div&gt;Test Description&lt;/div&gt;")
+        XCTAssertEqual(mockModel.steps, ["&lt;p&gt;Step 1&lt;/p&gt;", "Normal step", "&lt;b&gt;Step 3&lt;/b&gt;"])
     }
     
     // MARK: - Real API Model Tests
@@ -265,23 +265,23 @@ class HtmlEscapeUtilsTests: XCTestCase {
         model.escapeHtmlProperties()
         
         // Assert
-        XCTAssertEqual(model.name, "\\<script>Test Name\\</script>")
-        XCTAssertEqual(model.namespace, "\\<div>Test Namespace\\</div>")
-        XCTAssertEqual(model.classname, "\\<p>Test Class\\</p>")
-        XCTAssertEqual(model.title, "\\<h1>Test Title\\</h1>")
-        XCTAssertEqual(model.description, "\\<div>Test \\<b>Description\\</b> with HTML\\</div>")
-        XCTAssertEqual(model.externalKey, "\\<span>External Key\\</span>")
+        XCTAssertEqual(model.name, "&lt;script&gt;Test Name&lt;/script&gt;")
+        XCTAssertEqual(model.namespace, "&lt;div&gt;Test Namespace&lt;/div&gt;")
+        XCTAssertEqual(model.classname, "&lt;p&gt;Test Class&lt;/p&gt;")
+        XCTAssertEqual(model.title, "&lt;h1&gt;Test Title&lt;/h1&gt;")
+        XCTAssertEqual(model.description, "&lt;div&gt;Test &lt;b&gt;Description&lt;/b&gt; with HTML&lt;/div&gt;")
+        XCTAssertEqual(model.externalKey, "&lt;span&gt;External Key&lt;/span&gt;")
         
         // Check steps
-        XCTAssertEqual(model.steps?[0].title, "\\<h2>Step Title\\</h2>")
-        XCTAssertEqual(model.steps?[0].description, "\\<p>Step description\\</p>")
+        XCTAssertEqual(model.steps?[0].title, "&lt;h2&gt;Step Title&lt;/h2&gt;")
+        XCTAssertEqual(model.steps?[0].description, "&lt;p&gt;Step description&lt;/p&gt;")
         
         // Check labels
-        XCTAssertEqual(model.labels?[0].name, "\\<label>Label Name\\</label>")
+        XCTAssertEqual(model.labels?[0].name, "&lt;label&gt;Label Name&lt;/label&gt;")
         
         // Check links (URL should not be escaped)
-        XCTAssertEqual(model.links?[0].title, "\\<title>Link Title\\</title>")
-        XCTAssertEqual(model.links?[0].description, "\\<desc>Link Description\\</desc>")
+        XCTAssertEqual(model.links?[0].title, "&lt;title&gt;Link Title&lt;/title&gt;")
+        XCTAssertEqual(model.links?[0].description, "&lt;desc&gt;Link Description&lt;/desc&gt;")
         XCTAssertEqual(model.links?[0].url, "https://example.com") // URL should remain unchanged
     }
 
@@ -296,7 +296,7 @@ class HtmlEscapeUtilsTests: XCTestCase {
         model.escapeHtmlProperties()
 
         XCTAssertEqual(model.externalId, "<test>")
-        XCTAssertEqual(model.name, "\\<b>Name\\</b>")
+        XCTAssertEqual(model.name, "&lt;b&gt;Name&lt;/b&gt;")
     }
 
     func testRealApiModel_AutoTestUpdateApiModel_DoesNotEscapeExternalId() {
@@ -311,7 +311,7 @@ class HtmlEscapeUtilsTests: XCTestCase {
         model.escapeHtmlProperties()
 
         XCTAssertEqual(model.externalId, "<test>")
-        XCTAssertEqual(model.name, "\\<b>Name\\</b>")
+        XCTAssertEqual(model.name, "&lt;b&gt;Name&lt;/b&gt;")
     }
     
     func testRealApiModel_AutoTestResultsForTestRunModel_EscapeHtmlProperties() {
@@ -352,14 +352,14 @@ class HtmlEscapeUtilsTests: XCTestCase {
         model.escapeHtmlProperties()
         
         // Assert
-        XCTAssertEqual(model.message, "\\<div>Test message with \\<b>HTML\\</b>\\</div>")
-        XCTAssertEqual(model.traces, "\\<pre>Stack trace with \\<code>HTML\\</code>\\</pre>")
+        XCTAssertEqual(model.message, "&lt;div&gt;Test message with &lt;b&gt;HTML&lt;/b&gt;&lt;/div&gt;")
+        XCTAssertEqual(model.traces, "&lt;pre&gt;Stack trace with &lt;code&gt;HTML&lt;/code&gt;&lt;/pre&gt;")
         
         // Check step results
-        XCTAssertEqual(model.stepResults?[0].title, "\\<h3>Step Title\\</h3>")
-        XCTAssertEqual(model.stepResults?[0].description, "\\<p>Step description\\</p>")
-        XCTAssertEqual(model.stepResults?[0].info, "\\<info>Additional info\\</info>")
-        XCTAssertEqual(model.stepResults?[0].parameters?["param"], "\\<param>Parameter 1\\</param>")
+        XCTAssertEqual(model.stepResults?[0].title, "&lt;h3&gt;Step Title&lt;/h3&gt;")
+        XCTAssertEqual(model.stepResults?[0].description, "&lt;p&gt;Step description&lt;/p&gt;")
+        XCTAssertEqual(model.stepResults?[0].info, "&lt;info&gt;Additional info&lt;/info&gt;")
+        XCTAssertEqual(model.stepResults?[0].parameters?["param"], "&lt;param&gt;Parameter 1&lt;/param&gt;")
         XCTAssertEqual(model.stepResults?[0].parameters?["normal"], "Normal parameter")
     }
 
@@ -374,7 +374,7 @@ class HtmlEscapeUtilsTests: XCTestCase {
         model.escapeHtmlProperties()
 
         XCTAssertEqual(model.autoTestExternalId, "<test>")
-        XCTAssertEqual(model.message, "\\<b>passed\\</b>")
+        XCTAssertEqual(model.message, "&lt;b&gt;passed&lt;/b&gt;")
     }
     
     func testRealApiModel_TestResultUpdateRequest_EscapeHtmlProperties() {
@@ -399,13 +399,13 @@ class HtmlEscapeUtilsTests: XCTestCase {
         model.escapeHtmlProperties()
         
         // Assert
-        XCTAssertEqual(model.comment, "\\<div>Test comment with \\<i>HTML\\</i> tags\\</div>")
+        XCTAssertEqual(model.comment, "&lt;div&gt;Test comment with &lt;i&gt;HTML&lt;/i&gt; tags&lt;/div&gt;")
         
         // Check setup results
-        XCTAssertEqual(model.setupResults?[0].title, "\\<title>Step Title\\</title>")
-        XCTAssertEqual(model.setupResults?[0].description, "\\<desc>Step Description\\</desc>")
-        XCTAssertEqual(model.setupResults?[0].info, "\\<info>Step Info\\</info>")
-        XCTAssertEqual(model.setupResults?[0].parameters?["param1"], "\\<param1>Value1\\</param1>")
+        XCTAssertEqual(model.setupResults?[0].title, "&lt;title&gt;Step Title&lt;/title&gt;")
+        XCTAssertEqual(model.setupResults?[0].description, "&lt;desc&gt;Step Description&lt;/desc&gt;")
+        XCTAssertEqual(model.setupResults?[0].info, "&lt;info&gt;Step Info&lt;/info&gt;")
+        XCTAssertEqual(model.setupResults?[0].parameters?["param1"], "&lt;param1&gt;Value1&lt;/param1&gt;")
         XCTAssertEqual(model.setupResults?[0].parameters?["normal"], "Normal value")
     }
     
@@ -470,7 +470,7 @@ class HtmlEscapeUtilsTests: XCTestCase {
     func testEscapeHtmlTags_WithSpecialCharacters() {
         // Arrange
         let input = "<div>Test with special chars: ñáéíóú & symbols!</div>"
-        let expected = "\\<div>Test with special chars: ñáéíóú & symbols!\\</div>"
+        let expected = "&lt;div&gt;Test with special chars: ñáéíóú & symbols!&lt;/div&gt;"
         
         // Act
         let result = HtmlEscapeUtils.escapeHtmlTags(input)
@@ -482,7 +482,7 @@ class HtmlEscapeUtilsTests: XCTestCase {
     func testEscapeHtmlTags_WithNestedQuotes() {
         // Arrange
         let input = "<div class=\"container 'inner'\">Content</div>"
-        let expected = "\\<div class=\"container 'inner'\">Content\\</div>"
+        let expected = "&lt;div class=\"container 'inner'\"&gt;Content&lt;/div&gt;"
         
         // Act
         let result = HtmlEscapeUtils.escapeHtmlTags(input)
@@ -494,7 +494,7 @@ class HtmlEscapeUtilsTests: XCTestCase {
     func testEscapeHtmlTags_WithMalformedHtml() {
         // Arrange
         let input = "<div><p>Unclosed tag and <script malformed"
-        let expected = "\\<div>\\<p>Unclosed tag and \\<script malformed"
+        let expected = "&lt;div&gt;&lt;p&gt;Unclosed tag and <script malformed"
         
         // Act
         let result = HtmlEscapeUtils.escapeHtmlTags(input)
@@ -506,7 +506,7 @@ class HtmlEscapeUtilsTests: XCTestCase {
     func testEscapeHtmlTags_WithXmlTags() {
         // Arrange
         let input = "<?xml version=\"1.0\"?><root><item>test</item></root>"
-        let expected = "\\<?xml version=\"1.0\"?>\\<root>\\<item>test\\</item>\\</root>"
+        let expected = "<?xml version=\"1.0\"?>&lt;root&gt;&lt;item&gt;test&lt;/item&gt;&lt;/root&gt;"
         
         // Act
         let result = HtmlEscapeUtils.escapeHtmlTags(input)
@@ -518,19 +518,19 @@ class HtmlEscapeUtilsTests: XCTestCase {
     func testEscapeHtmlTags_WithComments() {
         // Arrange
         let input = "<!-- This is a comment --><div>content</div>"
-        let expected = "\\<!-- This is a comment -->\\<div>content\\</div>"
+        let expected = "<!-- This is a comment -->&lt;div&gt;content&lt;/div&gt;"
         
         // Act
         let result = HtmlEscapeUtils.escapeHtmlTags(input)
         
         // Assert
-        XCTAssertEqual(result, expected, "Should escape HTML comments")
+        XCTAssertEqual(result, expected, "Should preserve comments and escape HTML tags")
     }
     
     func testEscapeHtmlTags_WithUnicodeCharacters() {
         // Arrange
         let input = "<div>Unicode: 🚀 💻 ⚡ テスト</div>"
-        let expected = "\\<div>Unicode: 🚀 💻 ⚡ テスト\\</div>"
+        let expected = "&lt;div&gt;Unicode: 🚀 💻 ⚡ テスト&lt;/div&gt;"
         
         // Act
         let result = HtmlEscapeUtils.escapeHtmlTags(input)
@@ -542,7 +542,7 @@ class HtmlEscapeUtilsTests: XCTestCase {
     func testEscapeHtmlTags_WithNewlinesAndTabs() {
         // Arrange
         let input = "<div>\n\tContent with\n\ttabs and newlines\n</div>"
-        let expected = "\\<div>\n\tContent with\n\ttabs and newlines\n\\</div>"
+        let expected = "&lt;div&gt;\n\tContent with\n\ttabs and newlines\n&lt;/div&gt;"
         
         // Act
         let result = HtmlEscapeUtils.escapeHtmlTags(input)
@@ -559,13 +559,16 @@ class HtmlEscapeUtilsTests: XCTestCase {
             ("<div/>", true),
             ("<div />", true),
             ("<div class=\"test\">", true),
+            ("<a title=\"first > value\" data-label='second > value'>", true),
+            ("<a title=\"unterminated >", false),
+            ("<5>", false),
             ("< div>", false), // Space after < should not match
             ("<>", false), // Empty tag should not match
             ("<<div>", true), // Should match the valid part
             ("text < div", false), // No valid HTML tag
             ("<script>", true),
             ("</script>", true),
-            ("<!-- comment -->", true)
+            ("<!-- comment -->", false)
         ]
         
         for (input, shouldMatch) in testCases {
@@ -577,6 +580,13 @@ class HtmlEscapeUtilsTests: XCTestCase {
                 XCTAssertEqual(result, input, "'\(input)' should NOT be detected as containing HTML")
             }
         }
+    }
+
+    func testEscapeHtmlTags_PreservesSurroundingTextAndTracebackTokens() {
+        let input = "in <module>: value < 10 and <b>bold</b> and value > 1"
+        let expected = "in <module>: value < 10 and &lt;b&gt;bold&lt;/b&gt; and value > 1"
+
+        XCTAssertEqual(HtmlEscapeUtils.escapeHtmlTags(input), expected)
     }
     
     // MARK: - Thread Safety Tests
@@ -592,7 +602,7 @@ class HtmlEscapeUtilsTests: XCTestCase {
             group.enter()
             queue.async {
                 let input = "<div>Test \(i) with <script>HTML</script></div>"
-                let expected = "\\<div>Test \(i) with \\<script>HTML\\</script>\\</div>"
+                let expected = "&lt;div&gt;Test \(i) with &lt;script&gt;HTML&lt;/script&gt;&lt;/div&gt;"
                 
                 let result = HtmlEscapeUtils.escapeHtmlTags(input)
                 XCTAssertEqual(result, expected, "Thread \(i) should escape correctly")
@@ -655,20 +665,20 @@ extension HtmlEscapeUtilsTests {
         // Assert
         XCTAssertEqual(
             mockModel.name,
-            "\\<script>alert('XSS')\\</script> Test Case",
+            "&lt;script&gt;alert('XSS')&lt;/script&gt; Test Case",
             "Name should be properly escaped"
         )
         
         XCTAssertEqual(
             mockModel.description,
-            "\\<div>This is a \\<b>test\\</b> description with \\<i>HTML\\</i> tags\\</div>",
+            "&lt;div&gt;This is a &lt;b&gt;test&lt;/b&gt; description with &lt;i&gt;HTML&lt;/i&gt; tags&lt;/div&gt;",
             "Description should be properly escaped"
         )
         
         let expectedSteps = [
-            "\\<p>First step with HTML\\</p>",
+            "&lt;p&gt;First step with HTML&lt;/p&gt;",
             "Normal step without HTML",
-            "\\<ul>\\<li>List item 1\\</li>\\<li>List item 2\\</li>\\</ul>"
+            "&lt;ul&gt;&lt;li&gt;List item 1&lt;/li&gt;&lt;li&gt;List item 2&lt;/li&gt;&lt;/ul&gt;"
         ]
         XCTAssertEqual(mockModel.steps, expectedSteps, "All steps should be properly escaped")
     }
@@ -722,12 +732,12 @@ extension HtmlEscapeUtilsTests {
         updateModel.escapeHtmlProperties()
         
         // Assert
-        XCTAssertEqual(autoTestModel.name, "\\<script>Integration Test\\</script>")
-        XCTAssertEqual(autoTestModel.description, "\\<div>Integration test with \\<b>HTML\\</b>\\</div>")
+        XCTAssertEqual(autoTestModel.name, "&lt;script&gt;Integration Test&lt;/script&gt;")
+        XCTAssertEqual(autoTestModel.description, "&lt;div&gt;Integration test with &lt;b&gt;HTML&lt;/b&gt;&lt;/div&gt;")
         
-        XCTAssertEqual(resultModel.message, "\\<p>Test passed with \\<em>success\\</em>\\</p>")
-        XCTAssertEqual(resultModel.traces, "\\<pre>No errors\\</pre>")
+        XCTAssertEqual(resultModel.message, "&lt;p&gt;Test passed with &lt;em&gt;success&lt;/em&gt;&lt;/p&gt;")
+        XCTAssertEqual(resultModel.traces, "&lt;pre&gt;No errors&lt;/pre&gt;")
         
-        XCTAssertEqual(updateModel.comment, "\\<div>Updated comment with \\<strong>HTML\\</strong>\\</div>")
+        XCTAssertEqual(updateModel.comment, "&lt;div&gt;Updated comment with &lt;strong&gt;HTML&lt;/strong&gt;&lt;/div&gt;")
     }
 } 
