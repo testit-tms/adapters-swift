@@ -559,6 +559,9 @@ class HtmlEscapeUtilsTests: XCTestCase {
             ("<div/>", true),
             ("<div />", true),
             ("<div class=\"test\">", true),
+            ("<a title=\"first > value\" data-label='second > value'>", true),
+            ("<a title=\"unterminated >", false),
+            ("<5>", false),
             ("< div>", false), // Space after < should not match
             ("<>", false), // Empty tag should not match
             ("<<div>", true), // Should match the valid part
