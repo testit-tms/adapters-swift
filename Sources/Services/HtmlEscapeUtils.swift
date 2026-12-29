@@ -8,7 +8,7 @@ public class HtmlEscapeUtils {
     
     // Regex pattern to detect HTML tags
     private static let htmlTagPattern = try! NSRegularExpression(
-        pattern: "<\\S.*?(?:>|\\/?>)",
+        pattern: "<[a-zA-Z!/][^<>\"']*(?:\"[^\"]*\"[^<>\"']*|'[^']*'[^<>\"']*)*>",
         options: .caseInsensitive
     )
     
