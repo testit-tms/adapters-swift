@@ -8,14 +8,14 @@ public class HtmlEscapeUtils {
     
     // Regex pattern to detect HTML tags
     private static let htmlTagPattern = try! NSRegularExpression(
-        pattern: "<[a-zA-Z!/][^<>\"']*(?:\"[^\"]*\"[^<>\"']*|'[^']*'[^<>\"']*)*>",
+        pattern: "</?(?!(?:module|lambda|listcomp|genexpr|setcomp|dictcomp|stdin|string)\\b)[a-zA-Z][a-zA-Z0-9:_-]*(?:\\s+[a-zA-Z_:][-a-zA-Z0-9_:.]*(?:\\s*=\\s*(?:\"[^\"]*\"|'[^']*'|[^\\s>]+))?)*\\s*/?>",
         options: .caseInsensitive
     )
     
     /// Escapes HTML tags to prevent XSS attacks.
     /// First checks if the string contains HTML tags using regex pattern.
     /// Only performs escaping if HTML tags are detected.
-    /// Escapes all < as &lt; and > as &gt;.
+    /// Escapes matched HTML tags while preserving surrounding text.
     /// - Parameter text: The text to escape
     /// - Returns: Escaped text or original text if escaping is disabled or no HTML tags found
     public static func escapeHtmlTags(_ text: String?) -> String? {
@@ -27,17 +27,18 @@ public class HtmlEscapeUtils {
             return text
         }
         
-        // First check if the string contains HTML tags
         let range = NSRange(location: 0, length: text.utf16.count)
-        if htmlTagPattern.firstMatch(in: text, options: [], range: range) == nil {
-            return text // No HTML tags found, return original string
+        let matches = htmlTagPattern.matches(in: text, options: [], range: range)
+        guard !matches.isEmpty else { return text }
+
+        let result = NSMutableString(string: text)
+        for match in matches.reversed() {
+            let tag = result.substring(with: match.range)
+            let escapedTag = tag.replacingOccurrences(of: "<", with: "&lt;")
+                .replacingOccurrences(of: ">", with: "&gt;")
+            result.replaceCharacters(in: match.range, with: escapedTag)
         }
-        
-        // Use simple string replacement to escape HTML characters
-        var result = text.replacingOccurrences(of: "<", with: "&lt;")
-        result = result.replacingOccurrences(of: ">", with: "&gt;")
-        
-        return result
+        return result as String
     }
     
     /// Escapes HTML tags in string arrays
