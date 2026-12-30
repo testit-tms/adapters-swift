@@ -1,5 +1,5 @@
 import XCTest
-@testable import TestItAdapter
+@testable import testit_adapters_swift
 import AdaptersApi
 
 class HtmlEscapeUtilsTests: XCTestCase {

@@ -54,11 +54,7 @@ let package = Package(
                 "testit-adapters-swift",
                 "AdaptersApi",
             ],
-            path: "Tests",
-            exclude: [
-                // Legacy suite uses outdated module name/API assumptions.
-                "HtmlEscapeUtilsTests.swift",
-            ]
+            path: "Tests"
         ),
     ]
 )
